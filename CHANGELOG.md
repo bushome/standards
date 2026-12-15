@@ -5,7 +5,10 @@ private notes and are not publicly checkable; the rest can be checked in this re
 commit histories.
 
 - **23 October 2026:** the plugin build standard was first written down: repository layout, Visual Studio
-  project settings, vcpkg, code conventions and licensing. *(maintainer's notes)*
+  project settings, vcpkg, code conventions and licensing. *(maintainer's notes)* Public check: the first
+  commit of [SpawnControl](https://github.com/bushome/SpawnControl) (`194d4dd`) already follows the
+  layout, and GitHub records the repository as created and made public on 26 October 2026 at 04:56 UTC
+  ([API](https://api.github.com/repos/bushome/SpawnControl)).
 - **17 November 2026:** the standard moved into the maintainer's notes repository, where later revisions are
   tracked. *(maintainer's notes)*
 - **10 December 2026:** the C++ resource-ownership (RAII) rules in section 3 of [STANDARDS.md](STANDARDS.md)
