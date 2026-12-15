@@ -5,11 +5,11 @@ AsaApiLoader fork, the ASA-Plugins and ASE-Plugins forks, the in-house server pl
 services. They describe how code is reviewed and tested, the C++ rules it must follow, and what users can
 rely on between releases.
 
-**Status (December 2026):** the review, testing and release rules apply to everything published. The C++
-resource-ownership rules (section 3) were adopted on 10 December 2026. They apply to all new code, and existing
-code is brought in line as each file is touched or each project is migrated. Each project's README says
-where it stands. Not yet migrated: the ASE-Plugins fork (ArkShop, Permissions and the other ASE plugins),
-which is still built as C++17.
+**Status (15 December 2026):** the review, testing and release rules apply to everything published. The C++
+resource-ownership rules (section 3) were adopted on 10 December 2026. They apply to all new code, and
+existing code is brought in line as each project is migrated. The in-house server plugins were migrated
+between 10 and 14 December 2026. Not yet migrated: the ASA-Plugins and ASE-Plugins forks (ArkShop,
+Permissions and the other upstream plugins); most ASE-Plugins projects are still built as C++17.
 
 ---
 
