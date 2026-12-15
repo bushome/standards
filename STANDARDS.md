@@ -6,7 +6,7 @@ services. They describe how code is reviewed and tested, the C++ rules it must f
 rely on between releases.
 
 **Status (December 2026):** the review, testing and release rules apply to everything published. The C++
-resource-ownership rules (section 3) were adopted in December 2026. They apply to all new code, and existing
+resource-ownership rules (section 3) were adopted on 10 December 2026. They apply to all new code, and existing
 code is brought in line as each file is touched or each project is migrated. Each project's README says
 where it stands. Not yet migrated: the ASE-Plugins fork (ArkShop, Permissions and the other ASE plugins),
 which is still built as C++17.
