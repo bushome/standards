@@ -9,7 +9,7 @@ rely on between releases.
 resource-ownership rules (section 3) were adopted on 10 December 2026. They apply to all new code, and
 existing code is brought in line as each project is migrated. The in-house server plugins were migrated
 between 10 and 14 December 2026. Not yet migrated: the ASA-Plugins and ASE-Plugins forks (ArkShop,
-Permissions and the other upstream plugins); most ASE-Plugins projects are still built as C++17.
+Permissions and the other upstream plugins).
 
 ---
 
