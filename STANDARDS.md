@@ -44,6 +44,14 @@ Permissions and the other upstream plugins).
 6. **Coverage is stated.** Each fork's `TESTING.md` lists the game and API builds, every plugin on the test
    and live servers with its version, the results for each change, and what is **not** covered.
 
+7. **Dependency failure-mode release gate.** For each external dependency used by a changed feature, test
+   unavailable at boot, lost while running, and restored without restarting the game server. Check refusal
+   of unsafe writes, state preservation, successful writes after recovery, administrator notifications and
+   shutdown/unload during the outage. Where applicable, test table/schema unavailability separately from
+   connection loss. Use isolated test dependencies rather than disrupting production services. Record results,
+   builds, environment and any blocked or not-applicable cases; relevant failure and recovery checks must
+   pass before release.
+
 ## 3. C++ rules: resource ownership (RAII)
 
 **Ownership**
@@ -102,6 +110,26 @@ Permissions and the other upstream plugins).
 - No synchronous database queries on the game thread inside hooks or login paths.
 - Every connection sets connect and read timeouts. One connection per thread.
 - A database outage degrades the feature; it never stops the server.
+
+**External dependency resilience**
+- **Startup and runtime outage:** A missing or unreachable external dependency (database, HTTP service,
+  authentication endpoint or optional integration) must not block or crash the game server. Keep unrelated
+  functionality available where safe; register only valid functionality and distinguish degraded from ready.
+- **Automatic recovery:** Retry transient failures on a cancellable worker, with bounded connection/read/write
+  timeouts and bounded retry delay (backoff where appropriate). Never wait or retry synchronously on a game
+  thread. Verify required queries/schema and successful state synchronization, not merely a connected socket,
+  before declaring recovery. Keep shutdown and unload safe even during an outage.
+- **Data integrity:** Preserve the last known good snapshot where appropriate; an unavailable dependency is
+  not an empty result. Refuse operations that require unavailable state, especially permission grants,
+  payments, inventory changes and other irreversible writes. Do not report success until the operation is
+  confirmed. Use transactions, idempotency or explicit compensation as appropriate; reconcile ambiguous
+  outcomes rather than blindly retrying a write.
+- **Visibility:** Log entry into and recovery from a degraded state, with an actionable reason. Return clear
+  failure messages to affected commands and notify administrators in game when relevant. Rate-limit repeated
+  notices, avoid leaking secrets, and notify again on a new outage.
+- **Recovery contract:** Document what remains functional, what is refused, how retry/recovery works and when
+  administrator intervention is necessary. A permanent configuration or schema error must be distinguishable
+  from a transient outage.
 
 ## 4. In-house plugin conventions
 

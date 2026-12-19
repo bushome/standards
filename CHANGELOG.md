@@ -19,4 +19,8 @@ commit histories.
 - **15 December 2026:** the standards were published in this repository, and each project's README now links
   to them.
 
+- **18 December 2026:** expanded the database outage rule into explicit startup/runtime degradation,
+  automatic recovery, data-integrity and administrator notification requirements, with isolated failure-mode
+  testing as a release gate for affected external dependencies.
+
 Later changes are added here with the date, what changed and why.
